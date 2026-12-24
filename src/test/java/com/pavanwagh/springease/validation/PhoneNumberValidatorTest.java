@@ -19,9 +19,9 @@ class PhoneNumberValidatorTest {
 
     @ParameterizedTest
     @DisplayName("Should return true for valid 10-digit Indian phone numbers")
-    @ValueSource(strings = { "6396235020", "7123456789", "8123456789", "9022550727", " 902216089 " })
+    @ValueSource(strings = { "6396235020", "7123456789", "8123456789", "9022550727", " 9022160890 " })
     void shouldReturnTrueForValidPhoneNumbers(String phoneNumber) {
-        assertThat(phoneNumberValidator.isValid(phoneNumber, null)).isTrue();
+        assertThat(phoneNumberValidator.isValid(phoneNumber, null)).as("phone=%s", phoneNumber).isTrue();
     }
 
     @ParameterizedTest
@@ -29,6 +29,6 @@ class PhoneNumberValidatorTest {
     @NullAndEmptySource
     @ValueSource(strings = { "   ", "987654321", "98765432101", "5876543210", "98765a3210", "+919022160727" })
     void shouldReturnFalseForInvalidPhoneNumbers(String phoneNumber) {
-        assertThat(phoneNumberValidator.isValid(phoneNumber, null)).isFalse();
+        assertThat(phoneNumberValidator.isValid(phoneNumber, null)).as("phone=%s", phoneNumber).isFalse();
     }
 }

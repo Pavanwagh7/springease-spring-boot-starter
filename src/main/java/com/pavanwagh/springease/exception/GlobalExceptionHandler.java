@@ -29,7 +29,8 @@ public class GlobalExceptionHandler {
     public ApiResponse<Map<String, String>> handleValidationExceptions(MethodArgumentNotValidException ex) {
         Map<String, String> errors = new HashMap<>();
 
-        for (FieldError error : ex.getBindingResult().getFieldErrors()) {
+                                //BindingResult     
+        for (FieldError error : ex.getBindingResult().getFieldErrors()) { //  ex.getBindingResult().getFieldErrors() ---> This whole line Provides a "List<FieldError>" (List of field errors) 
             errors.put(error.getField(), error.getDefaultMessage());
         }
 
