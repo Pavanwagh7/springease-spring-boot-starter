@@ -2,4 +2,10 @@ target/
 !.mvn/wrapper/maven-wrapper.jar
 .vscode/
 *.class
+DOCUMENTATION.md
+SpringEase-Official-Documentation-v0.0.1.pdf
+SpringEase-Official-Reference-Manual-v0.0.1.pdf
+SpringEase-Reference-Manual-v0.0.1.pdf
+documentation.html
+
 .DS_Store
